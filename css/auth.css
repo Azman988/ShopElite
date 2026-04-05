@@ -1,0 +1,32 @@
+main {
+    height: 100vh !important;
+}
+
+.form-container {
+    transition: 0.5s ease;
+}
+
+.login-btn,
+.register-btn {
+    background: var(--primary-color);
+    height: 40px;
+    padding: 0 5%;
+    box-shadow: 0 0 3px var(--secondary-color);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.login-btn:hover,
+.register-btn:hover {
+    background: var(--primary-color);
+    transform: scale(1.01);
+    box-shadow: 0 0 4px var(--secondary-color);
+}
+.login-btn:active,
+.register-btn:active {
+    background: var(--primary-color) !important;
+    transform: scale(0.9);
+}
+
+.pass-reset:hover,
+.switch:hover {
+    text-decoration: underline !important;
+}

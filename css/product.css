@@ -1,0 +1,46 @@
+.back-btn:hover {
+  border: 1px solid rgb(218, 165, 32) !important;
+}
+
+.product-reviews {
+    scroll-margin-top: 50px;
+}
+
+.verified-badge {
+    display: inline-flex;
+    align-items: center;
+    background-color: #e6f4ea; /* Light green background */
+    color: #1e8e3e;            /* Dark green text */
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 8px;
+    font-weight: bold;
+}
+.verified-badge::before {
+    content: "✓";
+    margin-right: 4px;
+}
+
+.star-rating-input {
+  display: flex;
+  flex-direction: row-reverse; /* Visually flips the 5-1 order back to 1-5 */
+  justify-content: flex-end;
+}
+
+.star-rating-input input { display: none; }
+
+.star-rating-input label {
+  font-size: 2rem;
+  color: #ccc;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+/* Hover & Checked logic: Fills all stars to the LEFT of the pointer */
+.star-rating-input label:hover,
+.star-rating-input label:hover ~ label,
+.star-rating-input input:checked ~ label {
+  color: #ffc107;
+}
+

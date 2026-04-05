@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cart</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+    <header class="sticky-top" id="header">
+        <nav class="navbar header py-1">
+            <div class="container-fluid d-flex align-items-center justify-content-between px-3 my_nav">
+                <a class="navbar-brand text-white me-1 rounded-5 logo" href="index.html">ShopElite</a>
+
+                <div class="flex-grow-1 text-white d-flex justify-content-center align-items-center position-relative pe-none">
+                    <h1 class="m-0 fs-5 d-flex align-items-end gap-0">
+                        <i class="fa-solid fa-cart-shopping text-white fs-2"></i>
+                        <span class="badge counter rounded-5 cart-qty-count" id="cart-count">
+                            0
+                        </span>
+                    </h1>
+                </div>
+
+                <div class="dropdown d-block d-md-none">
+                    <button id="dotsMenuBtn" class="btn text-white bg-none border-0 py-0 px-2 mb-1 me-1" type="button" style="font-size: 24px;">
+                        &#8942;
+                    </button>
+                    <ul id="dotsMenu" class="dropdown-menu-end fs-6 bg-light dropdown-menu">
+                        <li><a class="dropdown-item" href="#">
+                            <i class="fa-solid fs-5 fa-headset"></i> Support
+                        </a></li>
+                        <li><a class="dropdown-item" href="#">
+                            <i class="fa-solid fs-5 fa-shipping-fast"></i> Track-Order
+                        </a></li>
+                    </ul>
+                </div>
+
+                <ul class="navbar-nav d-none d-md-flex align-items-center justify-content-around text-white flex-row gap-2">
+                    <li class="nav-item">
+                        <a class="dropdown-item px-2 py-2 rounded-5 nav-links" href="#">
+                            <i class="fa-solid fs-4 fa-headset"></i>
+                            Support
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="dropdown-item px-2 py-2 rounded-5 nav-links" href="#">
+                            <i class="fa-solid fs-4 fa-shipping-fast"></i>
+                            Track-Order
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <div class="bg-body-secondary px-3 py-2 nav d-flex justify-content-between align-items-center">
+            <div class="ms-3 d-flex align-items-center gap-2 page-nav">
+                <a href="index.html" class="text-decoration-none text-black home">
+                    Home
+                </a>
+                ❯
+                <h6 class="text-dark m-0 pe-none">
+                    Cart
+                </h6>
+            </div>
+
+            <div class="pe-none pe-2 text-muted">
+                <i class="fa-solid fa-lock text-success me-0"></i>Privacy Guaranted
+            </div>
+        </div>
+    </header>
+
+    <main class="mx-2">
+        <div class="container-fluid d-flex flex-column flex-md-row justify-content-between align-items-start pt-4 px-xl-4 px-sm-4 px-0 cart-container">
+            <div class="d-flex flex-column col-xl-6 col-md-7 col-12 gap-3">
+                <div class="h-100 position-relative cart-items-container rounded-4">
+                    <div class="sticky-top w-100 p-2 rounded-bottom-4 rounded-top-2 z-3 bg-light cart-items-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-3 mt-2 d-flex align-items-center">Cart Item(<div class="cart-header-count mt-1" id="cart-header-count">0</div>)
+                            </h5>
+                            <div class="me-2">
+                                <label class="custom-checkbox fw-bold">
+                                    <input type="checkbox" id="select-all-items">
+                                    <span class="checkmark"></span> All 
+                                </label>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3 align-items-center p-2 ps-3 rounded-5 text-white overflow-hidden ads-board">
+                            <span class="px-2">🎁</span>
+                            <p class="mb-0 w-100 text-center ads-up">FREE DELIVERY ON PURCHASE UPTO ₦30K</p>
+                        </div>
+                    </div>
+                    <div class="cart-body mb-3" id="cart-body">
+                        <div id="cart-items-grid" class="d-flex flex-column align-items-start h-100 gap-2 ps-3 mt-1 pt-1 cart-items-grid">
+                        </div>
+                    </div>
+                    <button id="jump-to-summary" class="btn shadow-lg d-md-none floating-summary-btn">
+                    </button>
+                </div>
+
+                <div class="d-flex flex-column" id="rec-section">
+                    <h5 class="m-0 rec-header">Recommended for You</h5>
+                    <div class="container-fluid product-cart-grid col-12 my-4 px-sm-4 px-1" id="product-cart-grid">
+                    </div>
+                </div>
+
+                <!-- Master Modal -->
+                <div id="productModal" class="fixed-top top-0 start-0 end-0 bottom-0 d-none modal-overlay" onclick="closeModal()">
+                    <div class="pe-none w-100 h-100 d-flex align-items-center justify-content-center" onclick="event.stopPropagation()">
+                        <div class="position-relative border-0 rounded-4 modal-content" id="modal-content">
+                            <!-- Close Button -->
+                            <button class="position-absolute z-3 border-0 px-3 py-2 fw-bold rounded-5 modal-close-btn" onclick="closeModal()">✕</button>
+                            
+                            <div class="modal-body p-0 bg-light" id="modal-body">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>    
+            <div id="summary-section" class="col-xl-2 d-flex flex-column align-items-start w-30 gap-4 bg-light p-3 rounded-5 sticky-md-top cart-summary-container">
+                <div class="w-100">
+                    <h2 class="mb-1 fs-5 text-center">Cart Summary</h2>
+                </div>
+                <div class="container-fluid d-flex flex-column justify-content-between cart-summary align-items-start gap-3">
+                    <div class="rounded-5 w-100 text-center text-white px-2 py-1 mb-2 fee-caution">
+                        <i class="fa-solid fa-circle-exclamation text-warning"></i>
+                        Carted items doesn't guarantee the availability.
+                    </div>
+                    <div class="d-flex flex-column gap-3 subtotal-div ms-3 mb-4">
+                        <div class="d-flex align-items-center justify-content-between w-100 sub-total">
+                            <span>SubTotal:</span>
+                            <div class="m-0 fs-6 fw-bold" >₦<span id="subtotal-display">0.00</span></div>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between w-100">
+                            <span>Discount(s):</span>
+                            <p class="m-0 fs-6 fw-bold text-danger" id="discount-display"></p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between ms-3 mb-2 total">
+                        <span class="total-text">Total: </span>
+                        <div class="m-0 fs-5 fw-bold" >₦<span class="text-success" id="total-display">0.00</span></div>
+                    </div>
+                    <p class="mx-3 mt-2 caution-text">Ensure item(s) are correct and description(s) read carefully before proceeding to checkout.</p>
+                    <div class="w-100 text-center mb-2">
+                        <button class="btn rounded-5 text-white fw-bold checkout-btn" id="checkout-btn">Checkout →</button>
+                    </div>
+                </div>
+                <div class="ms-2 my-3 d-flex flex-column align-items-start payment-option">
+                    <h5>Payment methods:</h5>
+                    <ul class="d-flex flex-wrap align-items-center gap-3 options list-unstyled">
+                        <li>
+                            <img src="img/icon/visa.avif" alt="visa img">
+                        </li>
+                        <li>
+                        <img src="img/icon/mastercard.avif" alt="mastercard img">
+                        </li>
+                        <li>
+                            <img src="img/icon/verve.avif" alt="verve img">
+                        </li>
+                        <li>
+                            <img src="img/icon/opay.avif" alt="mastercard img">
+                        </li>
+                        <li>
+                            <img src="img/icon/paypal.avif" alt="paypal img">
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div id="cart-update-toast" class="cart-update-toast"></div>
+    </main>
+
+    <footer id="footer">
+        <div class="d-flex flex-wrap justify-content-around py-4 col-12 col-md-6 mx-auto footer_links w-100">
+            <div>
+                <h4>Customer Care</h4>
+                <ul class="list-unstyled">
+                    <li>
+                        <a href="http://">
+                            Contact Us
+                        </a>
+                    </li>
+                    <li>
+                        <a href="http://">
+                            Returns & Exchange
+                        </a>
+                    </li>
+                    <li>
+                        <a href="http://">
+                            Delivery Info
+                        </a> 
+                    </li>
+                    <li>
+                        <a href="http://">
+                            Order Tracking
+                        </a> 
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h4>Legal & Trust</h4>
+                <ul class="list-unstyled">
+                    <li>
+                        <a href="http://">
+                            Privacy Policy
+                        </a>
+                    </li>
+                    <li>
+                        <a href="http://">
+                            Warranty Info
+                        </a>
+                    </li>
+                    <li>
+                        <a href="http://">
+                            Affiliate Policy
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <ul class="list-unstyled">
+                    <li>
+                        <a href="http://">
+                            About Us
+                        </a>
+                    </li>
+                    <li>
+                        <a href="http://">
+                            Terms of Service
+                        </a>
+                    </li>
+                    <li>
+                        <a href="http://">
+                            Affiliates
+                        </a>
+                    </li>
+                    <li>
+                        <a href="http://">
+                            Careers
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="container-fluid d-flex justify-content-center flex-wrap align-items-center gap-5 py-3 s-c-p_section mb-4">
+            <div class="d-flex flex-column align-items-center social">
+                <h4>Follow Us</h4>
+                <ul class="d-flex gap-3 social_links list-unstyled">
+                    <li>
+                        <a href="">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="d-flex flex-column align-items-center certification">
+                <h4>Certification</h4>
+                <ul class="d-flex gap-4 certification_links list-unstyled">
+                    <li>
+                        <a>
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a>
+                            <i class="fa-solid fa-credit-card"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a>
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="d-flex flex-column align-items-center payment">
+                <h4>Payment Methods</h4>
+                <ul class="d-flex align-items-center gap-4 payment_methods list-unstyled">
+                    <li>
+                        <img src="img/icon/visa.avif" alt="visa img">
+                    </li>
+                    <li>
+                       <img src="img/icon/mastercard.avif" alt="mastercard img">
+                    </li>
+                    <li>
+                        <img src="img/icon/verve.avif" alt="verve img">
+                    </li>
+                    <li>
+                        <img src="img/icon/opay.avif" alt="mastercard img">
+                    </li>
+                    <li>
+                        <img src="img/icon/transfer.png" alt="paypal img" class="transfer">
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer d-flex align-items-center justify-content-center text-white text-center py-3">
+            &copy; 2024 ShopElite. All rights reserved. 
+            |
+            Designed by Azeez Usman
+        </div>
+    </footer>
+
+    <script defer type="module" src="js/cart.js"></script>
+    <script type="module" src="js/main-cart.js"></script>
+</body>
+</html>

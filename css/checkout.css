@@ -1,0 +1,140 @@
+.deliveryFormModal {
+    height: 100vh;
+    z-index: 1001;
+    backdrop-filter: blur(6px);
+    background: rgba(0,0,0,0.3);
+}
+
+.form-wrapper {
+    pointer-events: all;
+    background: rgba(250, 250, 250, 0.9);
+}
+
+.home:hover {
+    text-decoration: underline !important;
+} 
+
+.submit-btn,
+.payment-btn {
+    width: 80%;
+    background: var(--primary-color);
+    height: 40px;
+    padding: 0 5%;
+    box-shadow: 0 0 3px var(--secondary-color);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.submit-btn:hover,
+.payment-btn:hover {
+    background: var(--primary-color);
+    transform: scale(1.01);
+    box-shadow: 0 0 4px var(--secondary-color);
+}
+.submit-btn:active,
+.payment-btn:active {
+    background: var(--primary-color) !important;
+    transform: scale(0.9);
+}
+
+.checkout-header-count {
+    font-size: 15px;
+    color: var(--red-color);
+}
+.checkout-list {
+    overflow: auto;
+    height: fit-content;
+}
+.checkout-item img {
+    object-fit: cover;
+}
+.item-content {
+    height: 120px;
+}
+.scroll-btn {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 10;
+    background: rgba(224, 232, 225, 0.9);
+    border: none !important;
+    border-radius: 30px;
+    width: 5%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.prev-btn { left: 0; }
+.next-btn { right: 0; }
+.edit-btn:hover {
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.custom-radio input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+.radio {
+    height: 18px;
+    width: 18px;
+    background: var(--secondary-color);
+    border-radius: 100%;
+    display: inline-block;
+    position: relative;
+    vertical-align: middle;
+    cursor: pointer;
+}
+.custom-radio input:checked ~ .radio {
+  background: var(--primary-color);
+  border-radius: 100px;
+}
+.radio:after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 7px;
+    top: 3px;
+    width: 5px;
+    height: 10px;
+    border: solid var(--white-color);
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+}
+.custom-radio input:checked ~ .radio:after {
+    display: block;
+}
+.agreement-text,
+.caution-text,
+.our-program-cta {
+    font-size: 14px;
+}
+
+.fee-caution {
+    background: var(--secondary-color);
+    font-size: 12px;
+}
+.fee-caution i {
+    font-size: 14px;
+}
+.subtotal-div,
+.total {
+    width: 90%;
+    border-bottom: 1px solid rgb(204, 197, 197);
+}
+.delivery-question {
+    height: 20px; width: 20px;
+    display: flex; align-items: center; justify-content: center; border-radius: 100%;
+    cursor: pointer;
+    background: var(--secondary-color);
+    font-size: 13px !important;
+}
+.delivery-question-text {
+    background: rgba(0, 0, 0, 0.6);
+    font-size: 13px;
+    text-wrap: nowrap;
+}
+.total-text {
+    font-size: 19px !important;
+    font-weight: 500;
+}
